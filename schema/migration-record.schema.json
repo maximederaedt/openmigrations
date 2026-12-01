@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/maximederaedt/openmigrations/schema/migration-record.schema.json",
+  "title": "OpenMigrations migration record",
+  "description": "All known breaking changes for one version transition of one package.",
+  "type": "object",
+  "required": ["ecosystem", "package", "from_version", "to_version", "breaking_changes"],
+  "properties": {
+    "ecosystem": { "enum": ["pypi", "npm"] },
+    "package": { "type": "string" },
+    "from_version": { "type": "string" },
+    "to_version": { "type": "string" },
+    "upgrade_cost_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "0 = trivial upgrade, 100 = very costly and risky upgrade."
+    },
+    "breaking_changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "summary", "documented", "detected_by"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": {
+            "enum": ["removed_api", "renamed_api", "signature_change", "default_value_change", "return_type_change", "new_exception", "behavior_change", "other"]
+          },
+          "affected_symbols": { "type": "array", "items": { "type": "string" } },
+          "summary": { "type": "string" },
+          "migration_note": { "type": "string" },
+          "documented": {
+            "type": "boolean",
+            "description": "Whether the change is mentioned in the upstream changelog or release notes."
+          },
+          "detected_by": {
+            "type": "array",
+            "items": { "enum": ["changelog", "api_diff", "probe", "downstream_tests"] }
+          },
+          "blast_radius": {
+            "type": "object",
+            "properties": {
+              "dependents_tested": { "type": "integer" },
+              "dependents_broken": { "type": "integer" }
+            }
+          },
+          "codemod": {
+            "type": "object",
+            "properties": {
+              "engine": { "enum": ["libcst", "jscodeshift", "ast-grep"] },
+              "path": { "type": "string" },
+              "verified_on_dependents": { "type": "integer" }
+            }
+          },
+          "sources": { "type": "array", "items": { "type": "string", "format": "uri" } }
+        }
+      }
+    }
+  }
+}
