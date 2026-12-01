@@ -4,7 +4,7 @@
 
 OpenMigrations is an open, machine-readable knowledge base of breaking changes and verified migration fixes for the most-depended-upon npm and PyPI packages.
 
-> Status: early development. The repository is private while the experimental engine is being built.
+> Status: early development. The experimental engine is being built; contributions and feedback are welcome.
 
 ## The problem
 
