@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "openmigrations"
+version = "0.0.1"
+description = "Breaking changes, Upgrade Cost Scores and verified codemods for npm and PyPI packages."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest", "jsonschema"]
+
+[project.scripts]
+openmigrations = "openmigrations.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/openmigrations"]
