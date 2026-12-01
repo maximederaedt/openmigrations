@@ -49,10 +49,28 @@ breaking-change records ──► codemod writer ──► verification on real 
 Upgrade Cost Score ──► dataset · API · MCP server
 ```
 
+## Repository layout
+
+```
+src/openmigrations/   version sandbox, differential probes, CLI
+probes/               probe programs, one folder per package
+data/                 migration records (JSON)
+codemods/             verified codemods
+schema/               JSON schema for migration records
+tests/
+```
+
+## Quick start
+
+```
+pip install -e .
+openmigrations probe <package> <old_version> <new_version> probes/<package>/<probe>.py
+```
+
 ## Roadmap
 
 See [ROADMAP.md](ROADMAP.md).
 
 ## License
 
-Code: Apache-2.0. Dataset: to be released under CC BY 4.0.
+Code: MIT. Dataset: to be released under CC BY 4.0.
